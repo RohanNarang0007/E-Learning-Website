@@ -1,0 +1,282 @@
+{% extends "Master.html" %}
+{% block nav%}
+
+<a href="{% url 'logout' %}" class="btn btn-dark">Logout</a>
+{% endblock %}
+{% block body %}
+
+{% block stylee %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+
+    /* Global Styles */
+
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    /* About Section */
+
+    .about {
+        background: rgb(224, 251, 222);
+        background: linear-gradient(360deg, rgb(245, 255, 245) 0%, #ffc107);
+        padding: 100px 0 20px 0;
+        text-align: center;
+    }
+
+    .RRR {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    a {
+        text-decoration: none;
+        color: #ffc107;
+        padding: 20px;
+    }
+
+    #album {
+        color: #ffc107;
+        background-color: #323030;
+    }
+
+    a:hover {
+        color: black;
+    }
+
+    .about h1 {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+    }
+
+    .about p {
+        font-size: 1rem;
+        color: #323030;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .about-info {
+        margin: 2rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .about-img {
+        width: 20rem;
+        height: 20rem;
+
+    }
+
+    .about-img img {
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        object-fit: contain;
+    }
+
+    .about-info p {
+        font-size: 1.3rem;
+        margin: 0 2rem;
+        text-align: justify;
+    }
+
+    .buttonn {
+        border: none;
+        outline: 0;
+        padding: 10px;
+        margin: 2rem;
+        font-size: 1rem;
+        color: #ffc107;
+        background-color: black;
+        text-align: center;
+        cursor: pointer;
+        width: 15rem;
+        border-radius: 4px;
+    }
+
+    .buttonn:hover {
+        background-color: #ffc107;
+        color: black;
+    }
+
+    /* Team Section */
+
+    .team {
+        padding: 30px 0;
+        text-align: center;
+    }
+
+    .team h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    .team-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .card {
+        background-color: white;
+        border-radius: 6px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        width: 18rem;
+        height: 25rem;
+        margin-top: 10px;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-img {
+        width: 18rem;
+        height: 18rem;
+    }
+
+    .card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+
+
+
+    .card-name {
+        font-size: 2rem;
+        margin: 10px 0;
+    }
+
+    .card-role {
+        font-size: 1rem;
+        color: #888;
+        margin: 5px 0;
+    }
+
+
+
+    /* Footer */
+
+
+    @media (max-width: 768px) {
+
+
+
+        .about h1 {
+            font-size: 2rem;
+        }
+
+        .about p {
+            font-size: 0.9rem;
+        }
+
+        .about-info {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .about-img {
+            width: 60%;
+            height: 60%;
+            margin-bottom: 1rem;
+        }
+
+        .about-info p {
+            margin: 1rem 2rem;
+        }
+
+        .about-info button {
+            margin: 1rem 2rem;
+            width: 10rem;
+        }
+
+        .team {
+            margin: 0 1rem;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% load static %}
+<section class="about">
+    <h1><b>Blogs</b></h1>
+    <p style="font-weight: bold">
+        R-Code 24X7 is a E Learning platform...
+    </p>
+    <div class="about-info">
+        <div class="about-img">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/048/341/407/small_2x/young-man-with-a-camera-png.png" class="girl img-responsive" alt="" />
+        </div>
+        <div class="RRR">
+            <form action="{% url 'Blog' %}" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <!-- Title and Description -->
+                <div class="form-header">
+                    <h4>Upload Your Blog:</h4>
+                    <hr>
+                    <span>
+                        {% for field in Photo %}
+                        <label><b>{{field.label_tag}}</b></label>
+                        <span> {{field}} </span>
+                        <br>
+                        <br>
+                    </span>
+                    {% endfor %}
+                </div>
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn bg-warning my-2"><b>Upload Now</B></button>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<section class="team">
+    <h3 id="album"><b>Our Blogs Album</b></h3>
+    <div class="team-cards">
+
+        <!-- Cards here -->
+        <!-- Card 1 -->
+        {% for i in img %}
+        <div class="card">
+            <div class="card-img">
+                <img src="{{i.photo.url}}" alt="" style=" height: 100% ; width:auto;">
+            </div>
+
+            <div class="card-info">
+                <h4 style="color: blue;"><b>{{i.username}}</b></h4>
+                <p>{{i.desc}}</p>
+                <p><b>Date :</b>{{i.date}}</p>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+        <!-- Card 2 -->
+
+
+    </div>
+</section>
+
+
+
+
+{% endblock %}

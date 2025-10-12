@@ -1,0 +1,187 @@
+{% extends "Master.html" %}
+{% block body %}
+{% block stylee %}
+<style>
+    /* General Body and Font Styles */
+    body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6;
+        margin: 0;
+    }
+
+    /* Main container for centering the form */
+    .main-container {
+        margin-top: 10vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1rem;
+        min-height: 80vh;
+        box-sizing: border-box;
+    }
+
+
+    /* Form wrapper/card */
+    .form-wrapper {
+        width: 100%;
+        max-width: 42rem;
+        /* max-w-2xl */
+        border-radius: 0.5rem;
+        /* rounded-lg */
+        background-color: white;
+        padding: 2.5rem;
+        /* p-10 */
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        box-sizing: border-box;
+    }
+
+    /* Top image styling */
+    .form-image {
+
+        /* mb-12 */
+        height: 150px;
+        width: auto;
+
+
+    }
+
+    /* Header section for title and description */
+    .form-header {
+        margin-bottom: 2rem;
+        /* mb-8 */
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 1.875rem;
+        /* text-2xl */
+        font-weight: 600;
+        /* font-semibold */
+        color: #1f2937;
+        /* text-gray-800 */
+    }
+
+    .form-description {
+        margin-top: 0.5rem;
+        /* mt-2 */
+        font-size: 0.875rem;
+        /* text-sm */
+        color: #4b5563;
+        /* text-gray-600 */
+        line-height: 1.5;
+    }
+
+    /* Container for each form field group */
+    .form-group {
+        margin-bottom: 1.5rem;
+        /* mb-6 */
+    }
+
+    /* Form labels */
+
+
+    /* Submit Button */
+    .submit-btn {
+        width: 100%;
+        border-radius: 0.375rem;
+
+        padding: 0.75rem 1.5rem;
+        font-weight: 500;
+        color: rgb(0, 0, 0);
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    .submit-btn:hover {
+        background-color: orange;
+    }
+
+    .submit-btn:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px black;
+    }
+
+    .RRR {
+        color: red;
+    }
+
+    .RN {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-items: center;
+        justify-content: center;
+    }
+
+    .AHA {
+
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        padding: 5px;
+
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 640px) {
+        .main-container {
+            padding: 1rem;
+        }
+
+        .form-wrapper {
+            padding: 1.5rem;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+        }
+
+    }
+
+    @media (max-width: 1097px) {
+        .immgg {
+            display: none;
+        }
+
+    }
+</style>
+{% endblock %}
+<div class="main-container">
+    <!-- Author: FormBold Team -->
+    <!-- Learn More: https://formbold.com -->
+    <div class="form-wrapper">
+        <div class="RN">
+            <img src="https://www.shutterstock.com/image-vector/businessman-avatar-profile-picture-260nw-171438692.jpg"
+                alt="Event Registration Form Illustration" class="form-image" />
+        </div>
+        <div class="RRR">{{form.errors}}</div>
+        <form action="{% url 'register_views' %}" method="POST">
+            {% csrf_token %}
+            <!-- Title and Description -->
+            <div class="form-header">
+                <h2 class="form-title">Create Account</h2>
+
+                <hr>
+            </div>
+            {% for field in form %}
+            <label>{{field.label_tag}}</label>
+            <p>{{field}}</p>
+            {% endfor %}
+
+            <div class="AHA">Already have an Account <a href="{% url 'login_view' %}"> LogIn</a> </div>
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn bg-warning"><B>Register Now</B></button>
+        </form>
+    </div>
+
+    <div class="immgg">
+        {% load static %}
+        <img src="{% static 'images/Singn.png' %}" alt="Default Image" class="logo">
+    </div>
+</div>
+
+
+
+{% endblock %}
