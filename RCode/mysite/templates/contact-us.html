@@ -1,0 +1,283 @@
+{% extends "Master.html" %}
+{% block nav%}
+
+<a href="{% url 'logout' %}" class="btn btn-dark">Logout</a>
+{% endblock %}
+{% block body %}
+
+{% block stylee %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* Global Styles */
+
+    body {
+        font-family: Arial, sans-serif;
+    }
+
+    /* About Section */
+
+    .about {
+        background: rgb(224, 251, 222);
+        background: linear-gradient(360deg, rgb(245, 255, 245) 0%, #ffc107);
+        padding: 100px 0 20px 0;
+        text-align: center;
+    }
+
+    a {
+        text-decoration: none;
+        color: #ffc107;
+        padding: 20px;
+    }
+
+    a:hover {
+        color: black;
+    }
+
+    .about h1 {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+    }
+
+    .about p {
+        font-size: 1rem;
+        color: #323030;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .about-info {
+        margin: 2rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .about-img {
+        width: 20rem;
+        height: 20rem;
+
+    }
+
+    .about-img img {
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        object-fit: contain;
+    }
+
+    .about-info p {
+        font-size: 1.3rem;
+        margin: 0 2rem;
+        text-align: justify;
+    }
+
+    .buttonn {
+        border: none;
+        outline: 0;
+        padding: 10px;
+        margin: 2rem;
+        font-size: 1rem;
+        color: #ffc107;
+        background-color: black;
+        text-align: center;
+        cursor: pointer;
+        width: 15rem;
+        border-radius: 4px;
+    }
+
+    .buttonn:hover {
+        background-color: #ffc107;
+        color: black;
+    }
+
+    /* Team Section */
+
+    .team {
+        padding: 30px 0;
+        text-align: center;
+    }
+
+    .team h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    .team-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .card {
+        background-color: white;
+        border-radius: 6px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        width: 18rem;
+        height: 25rem;
+        margin-top: 10px;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-img {
+        width: 18rem;
+        height: 12rem;
+    }
+
+    .card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+
+    .card-info button {
+        margin: 2rem 1rem;
+    }
+
+    .card-name {
+        font-size: 2rem;
+        margin: 10px 0;
+    }
+
+    .about-img {
+        display: none;
+    }
+
+    .card-role {
+        font-size: 1rem;
+        color: #888;
+        margin: 5px 0;
+    }
+
+    .card-email {
+        font-size: 1rem;
+        color: #555;
+    }
+
+    .RRR {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    form {
+        display: flex;
+        align-items: center;
+        justify-items: center;
+        flex-direction: column;
+        width: 700px;
+        border: 4px solid black;
+        box-shadow: 10px 10px 4px black;
+    }
+
+    form input {
+        border: 2px solid rgb(0, 0, 0);
+    }
+
+    form textarea {
+        border: 2px solid rgb(0, 0, 0);
+    }
+
+    /* Footer */
+
+
+    @media (max-width: 767px) {
+
+        form {
+            width: 95%;
+        }
+
+        form textarea {
+            width: 90%;
+        }
+
+        .about h1 {
+            font-size: 2rem;
+        }
+
+        .about p {
+            font-size: 0.9rem;
+        }
+
+        .about-info {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .about-img {
+            display: block;
+            width: 60%;
+            height: 60%;
+            margin-bottom: 1rem;
+        }
+
+        .about-info p {
+            margin: 1rem 2rem;
+        }
+
+        .about-info button {
+            margin: 1rem 2rem;
+            width: 10rem;
+        }
+
+        .team {
+            margin: 0 1rem;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% load static %}
+<section class="about">
+    <h1>Contact Us</h1>
+    <p style="font-weight: bold">
+        R-Code 24X7 is a E Learning platform...
+    </p>
+    <div class="about-info">
+        <div class="about-img">
+            <img src="https://vatit.com/wp-content/uploads/2023/07/contact-us-man-no-shadow.png" class="girl img-responsive" alt="" />
+        </div>
+        <div class="RRR">
+            <form method="post" ,action="{% url 'contactus' %}">
+                {% csrf_token %}
+                <h4><b>Contact Form:</b></h4>
+                <hr>
+
+                <div class="form-group col-md-6"><b>Enter your name :</b>{{form.name}}</div>
+                <br>
+                <div class="form-group col-md-6"><b>Enter your Mail :</b>{{form.email}}</div>
+                <br>
+                <div class="form-group col-md-6"><b>Enter Subject :</b>{{form.subject}}</div>
+                <br>
+                <div class="form-group col-md-6"><b>Enter Message : <br></b>{{form.message}}</div>
+
+                <div class="form-group col-md-12">
+                    <button type="submit" class="buttonn"><b>SUBMIT</B></button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+{% endblock %}
