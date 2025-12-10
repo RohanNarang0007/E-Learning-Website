@@ -72,14 +72,17 @@ def Home(request):
     return render(request,"home.html",Data)
 
 @auth
-def Blog (request):
-    if request.method =="POST":
-        Photo = ImageForm(request.POST,request.FILES)
+def Blog(request):
+    if request.method == "POST":
+        Photo = ImageForm(request.POST, request.FILES)
         if Photo.is_valid():
-            Photo.save()
+            image = Photo.save(commit=False)
+            image.user = request.user  
+            image.username = request.user.username 
+            image.save() 
     photo = ImageForm()
     img = Image.objects.all()
-    return render(request,"Blog.html",{'img':img ,'Photo':photo})
+    return render(request, "Blog.html", {'img': img, 'Photo': photo})
 
 
 @auth

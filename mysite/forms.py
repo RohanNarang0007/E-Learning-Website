@@ -6,7 +6,7 @@ from django.core.validators import EmailValidator
 class ImageForm(forms.ModelForm):
     class Meta:
         model = Image
-        fields = '__all__'
+        fields = ("photo","desc")
 
 class ContactForm(forms.ModelForm):
     class Meta:
